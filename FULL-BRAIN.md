@@ -1,6 +1,6 @@
 # Running the game on the full fly brain
 
-The game in `index.html` runs a 400-cell learning circuit with hand-set weights. This file is the plan for swapping that circuit out for the whole-brain model built from the FlyWire connectome, about 139,000 spiking neurons, with learning added to the mushroom body so the machine can actually train the fly.
+The game in `index.html` runs a 400-cell learning circuit (`model.js`) with hand-set weights. This file is the plan for swapping that circuit out for the whole-brain model built from the FlyWire connectome, 138,639 spiking neurons in the version 783 files, with learning added to the mushroom body so the machine can actually train the fly.
 
 Every command, file name, count and timing below was checked against the repos and data on 2026-09-14. Recheck versions before a long run.
 
@@ -48,7 +48,7 @@ Select from the annotation table:
 |---|---|
 | Cue code | `cell_class == "Kenyon_Cell"` (5,177 cells, 2,597 right and 2,580 left) |
 | Approach and avoid outputs | `cell_class == "MBON"` (96 cells) |
-| Reward and omission dopamine | `cell_class == "DAN"`, `cell_type` starting `PAM` or `PPL1` (331 DANs in all) |
+| Reward and omission dopamine | `cell_class == "DAN"`, `cell_type` starting `PAM` or `PPL1` (307 PAM and 16 PPL1 among 331 DANs) |
 | Sucrose payout | `cell_class == "gustatory"` and `cell_sub_class == "sugar/water"` |
 | Odor cue input | `cell_class == "ALPN"` (685 projection neurons) |
 
@@ -100,7 +100,7 @@ One pull:
 3. **Payout.** Poisson input to the `sugar/water` gustatory neurons for the sucrose lever, or straight into the PAM types for the opto lever. For shock, drive PPL1.
 4. **Carry over.** Weights persist into the next pull.
 
-`trial()` in `index.html` is the reference. Keep its schedule knobs (win odds, payout size, near-miss rate, delay, shock) and its measurements (share against food, share under shock, dead-machine play, consolidation) so full-brain numbers line up with the table on the page. A near-miss becomes a cue that shares part of its projection-neuron input with the win cue.
+`trial()` in `model.js` is the reference. Keep its schedule knobs (win odds, payout size, near-miss rate, delay, shock) and its measurements (share against food, share under shock, dead-machine play, consolidation) so full-brain numbers line up with the table on the page. A near-miss becomes a cue that shares part of its projection-neuron input with the win cue.
 
 ## 5. Budget the compute
 
@@ -116,7 +116,7 @@ With a body the lever becomes a place: the fly walks into the arm that smells li
 
 ## 7. Bring the results back to the page
 
-A browser can't run 139,000 spiking neurons live. Export every pull (lever, outcome, PAM and PPL1 rates, MBON rates, mean Kenyon cell to MBON weight per lever) to JSON, and add a full-brain mode to `index.html` that replays those runs through the same reels, charts and sweep table. The 400-cell model stays as the live mode.
+A browser can't run 138,639 spiking neurons live. Export every pull (lever, outcome, PAM and PPL1 rates, MBON rates, mean Kenyon cell to MBON weight per lever) to JSON, and add a full-brain mode to `index.html` that replays those runs through the same reels, charts and sweep table. The 400-cell model stays as the live mode.
 
 ## Licenses
 

@@ -235,7 +235,7 @@
         <div class="payline"></div>
       </div>
       <div class="readout">
-        <span id="outcome" class="lose">Warmed up: 150 pulls on sucrose.</span>
+        <span id="outcome" class="lose">Warmed up: 150 pulls, three in four on sucrose.</span>
         <span class="label" id="dan-read">PAM 0.00 · PPL1 0.00</span>
       </div>
       <div class="levers" role="group" aria-label="Pull a lever for the fly">
@@ -329,19 +329,20 @@
   <footer class="notes">
     <div>
       <span class="label">The model</span>
-      <p><b>400 Kenyon cells</b> (FlyWire counts about 2,600 per hemisphere). Each lever's cue lights a sparse 5% of them. Two output pathways, approach and avoid, read those cells through synapses that only ever weaken: dopamine arriving while a Kenyon cell is active depresses that synapse. That is the one plasticity the fly mushroom body is known to use.</p>
-      <p>Reward neurons (PAM) weaken the <i>avoid</i> synapses. Punishment and omission neurons (PPL1) weaken the <i>approach</i> synapses. The output neurons feed back onto the dopamine neurons, so dopamine fires on <b>surprise</b>: <code>PAM = max(0, r − V)</code>, <code>PPL1 = max(0, V − r)</code>, following Bennett et al. and Springer &amp; Nawrot.</p>
+      <p><b>400 Kenyon cells</b> (FlyWire counts about 2,600 per hemisphere). Each lever's cue lights a sparse 5% of them. Two output pathways, approach and avoid, read those cells through synapses that only ever weaken: dopamine arriving while a Kenyon cell is active depresses that synapse. A real fly's synapses also strengthen when the dopamine arrives before the odor (<a href="https://doi.org/10.1016/j.cell.2019.05.040">Handler et al. 2019</a>). This model leaves that out and lets every synapse drift slowly back to full strength.</p>
+      <p>Reward neurons (PAM) weaken the <i>avoid</i> synapses. Punishment and omission neurons (PPL1) weaken the <i>approach</i> synapses. The output neurons feed back onto the dopamine neurons, so dopamine fires on <b>surprise</b>: <code>PAM = max(0, r − V)</code>, <code>PPL1 = max(0, V − r)</code>, the prediction-error scheme of Bennett et al. The depression-only rule is Springer &amp; Nawrot's.</p>
       <p>Drive above 0.35 also writes a <b>consolidated</b> copy of the synapse that recovers 25× slower, a stand-in for long-term memory. Opto adds dopamine that no prediction can cancel: <code>PAM = D + max(0, r − V)</code>, which is Redish's 2004 addiction model moved into fly circuitry.</p>
     </div>
     <div>
       <span class="label">What it is not</span>
       <ul>
-        <li>It isn't the 139k-neuron Eon/FlyWire emulation. That model's synapses are frozen, so it can't learn a lever at all. This is the learning circuit that would have to be added to it.</li>
+        <li>It isn't Eon's 138,639-neuron emulation of the FlyWire brain. That model's synapses are frozen, so it can't learn a lever at all. This is the learning circuit that would have to be added to it.</li>
         <li>The weights here are hand-set, not taken from the FlyWire connectome. The parameters are plausible, not fitted.</li>
         <li>Once a memory consolidates, this fly never fully quits. Its approach synapses recover faster than disappointment pushes them down, so it drifts into a slow pull cycle on a dead machine. Extinguished flies relapse in real life too, but the size of that cycle here comes from the recovery rate I picked.</li>
+        <li>The opto lever only teaches. In real flies, switching on the whole PAM cluster is also unpleasant in the moment: they leave the light and feed less, and still learn to seek the odor paired with it (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12661156/">Lozada-Perdomo et al. 2025</a>).</li>
         <li>Nobody has shown a near-miss effect in flies. Here a near-miss is a cue that shares 60% of its Kenyon cells with the win cue, and the table shows what that sharing does.</li>
       </ul>
-      <p>Sources: <a href="https://www.nature.com/articles/s41467-021-22592-4">Bennett et al. 2021</a> · <a href="https://www.eneuro.org/content/8/3/ENEURO.0549-20.2021">Springer &amp; Nawrot 2021</a> · <a href="https://www.science.org/doi/10.1126/science.1102384">Redish 2004</a> · <a href="https://www.nature.com/articles/s41586-023-06671-8">Reward seeking despite adverse consequences, Nature 2023</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12661156/">Fly dopamine self-stimulation screen</a> · <a href="https://github.com/eonsystemspbc/fly-brain">Eon fly-brain</a></p>
+      <p>Sources: <a href="https://www.nature.com/articles/s41467-021-22592-4">Bennett et al. 2021</a> · <a href="https://www.eneuro.org/content/8/3/ENEURO.0549-20.2021">Springer &amp; Nawrot 2021</a> · <a href="https://www.science.org/doi/10.1126/science.1102384">Redish 2004</a> · <a href="https://www.nature.com/articles/s41586-023-06671-8">Jovanoski et al. 2023</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12661156/">Lozada-Perdomo et al. 2025</a> · <a href="https://doi.org/10.1016/j.cell.2019.05.040">Handler et al. 2019</a> · <a href="https://github.com/eonsystemspbc/fly-brain">Eon fly-brain</a></p>
     </div>
   </footer>
 </div>
