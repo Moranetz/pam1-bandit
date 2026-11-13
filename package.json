@@ -1,0 +1,12 @@
+{
+  "name": "pam1-bandit",
+  "private": true,
+  "description": "A fruit fly mushroom-body model playing a three-lever slot machine.",
+  "scripts": {
+    "test": "node --test",
+    "test:page": "node scripts/page-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}
