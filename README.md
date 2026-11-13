@@ -4,7 +4,9 @@ A model of a fruit fly's learning circuit playing a three-lever slot machine.
 
 Play it: https://moranetz.github.io/pam1-bandit/
 
-In March 2026 Eon Systems ran all 139,255 neurons of an adult fruit fly brain inside a simulated body. The synapses in that model are frozen. Pay it every time it pulls a lever and it pulls exactly as often on the thousandth pull as on the first.
+![The page on load: the slot machine, the dopamine trace, the learned value of each lever and the synapse strengths](docs/screenshot.png)
+
+In March 2026 Eon Systems put a model of an adult fruit fly brain inside a simulated body. It runs 138,639 neurons wired from the FlyWire connectome. The synapses in that model are frozen. Pay it every time it pulls a lever and it pulls exactly as often on the thousandth pull as on the first.
 
 This repo is the part that would have to be added. It models the mushroom body, where a fly learns what pays. 400 Kenyon cells feed an approach pathway and an avoid pathway through synapses that can only weaken. Dopamine arriving while a Kenyon cell is active weakens that cell's synapse. Reward neurons (PAM) act on the avoid synapses and omission neurons (PPL1) act on the approach synapses. The output neurons feed back onto the dopamine neurons, so dopamine fires on surprise.
 
@@ -16,39 +18,74 @@ The three levers:
 
 ## What the sweep found
 
-Each schedule trains 8 fresh flies for 300 pulls. The fly then chooses between the gamble and the food cup, and after that a shock is added to every gamble pull.
+Each schedule trains 8 fresh flies for 300 pulls. The fly then chooses between the gamble and the food cup for 120 trials. A shock of 0.4 is added to every gamble pull for 120 more. After 60 more paid pulls without shock, the machine stops paying for 300 trials, and the score is how often the fly still pulls in the final 200.
 
-| Schedule | Picks it over food | With shock 0.4 | Consolidated memory |
-|---|---|---|---|
-| Sugar, win 100%, pays 0.5 | 62% | 34% | 0.01 |
-| Sugar, win 25%, pays 2.0 | 60% | 51% | 0.94 |
-| Opto, fires 25%, strength 2.0 | 58% | 53% | 0.96 |
-| Sugar, win 50%, pays 3 s late | 34% | 21% | 0.00 |
+| Schedule | Picks it over food | With shock 0.4 | Plays a dead machine | Consolidated memory |
+|---|---|---|---|---|
+| Sugar, win 100%, pays 0.5 | 62% | 34% | 23% | 0.01 |
+| Sugar, win 50%, pays 1.0 | 53% | 44% | 68% | 0.76 |
+| Sugar, win 25%, pays 2.0 | 60% | 51% | 83% | 0.94 |
+| Sugar, win 50%, pays 1.0, 40% of losses are near-misses | 56% | 45% | 74% | 0.70 |
+| Sugar, win 50%, pays 1.0, 3 s late | 34% | 21% | 24% | 0.00 |
+| Opto, fires 100%, strength 0.5 | 46% | 38% | 70% | 0.76 |
+| Opto, fires 50%, strength 1.0 | 54% | 51% | 86% | 0.94 |
+| Opto, fires 25%, strength 2.0 | 58% | 53% | 87% | 0.96 |
+| Opto, fires 100%, strength 1.0 | 61% | 52% | 89% | 0.98 |
 
-Direct stimulation of the dopamine neurons ranked first. A sugar machine that pays 2.0 on one pull in four came within two points of it under shock. The sure thing stops surprising the fly within a few dozen pulls. Almost nothing consolidates, and under shock the fly picks it on 34% of pulls.
+Every sugar row pays 0.5 per pull on average, so those rows differ only in risk.
 
-The page runs the full sweep of 9 schedules on load, and every slider feeds the live fly.
+The sure thing stops surprising the fly within a few dozen pulls. Almost nothing consolidates, and under shock the fly picks it on 34% of pulls. The long shot pays the same on average and holds 51% under shock, with 83% play on a dead machine.
+
+Each opto row holds up better under shock and on a dead machine than the sugar row with the same odds and size. Opto at strength 1.0 on every pull still gets pulled on 89% of unpaid trials. The sugar long shot comes within two points of the best opto row under shock.
+
+The page runs this sweep on load, and every slider feeds the live fly.
+
+## Run it
+
+Two files and no build step. Open `index.html` in a browser with `model.js` beside it.
+
+- `model.js` is the circuit, the learning rule, the choice rule and the sweep. It has no DOM in it and loads in a browser or in Node.
+- `index.html` is the machine, the charts and the controls.
+
+## How it is checked
+
+```bash
+node --test
+```
+
+This needs Node 20 or later and installs nothing. The tests run `model.js` directly. They cover the learning rule (which synapses each dopamine signal weakens, the consolidation threshold, recovery rates), the prediction error on every pull, the opto pulse that no prediction cancels, the choice rule, and the orderings the sweep reports. One test recomputes the sweep and compares it to the table above, so a changed constant fails the build until the table is updated.
+
+```bash
+npm ci
+npx playwright install chromium
+npm run test:page
+```
+
+This loads the page in headless Chromium and fails on any console error, uncaught exception or failed request. It then pulls each lever, moves sliders, stops payouts, lets the fly play, re-runs the sweep, and compares the table on the page with the sweep Node computes.
+
+GitHub Actions runs both on every push.
 
 ## Limits
 
-- Weights are hand-set. None come from the FlyWire connectome, and the parameters are plausible without being fitted to data.
+- Weights are hand-set. None come from the FlyWire connectome, and the parameters are plausible without being fitted to data. That includes the 2 s time constant behind the payout-delay row.
 - FlyWire counts 2,597 Kenyon cells in the right hemisphere and 2,580 in the left. This model has 400.
+- Synapses here only weaken, then drift back. Real Kenyon cell output synapses also strengthen when dopamine arrives before the odor (Handler et al. 2019), and Bennett et al. show that a depression-only rule runs out of room once a synapse reaches zero.
+- The opto lever only teaches. In Lozada-Perdomo et al. 2025, flies with the whole PAM cluster switched on left the light and fed less, and still learned to seek the paired odor. This model has the learning and none of the aversion.
+- Jovanoski et al. 2023 found that flies trained with sugar did not seek through shock the way flies trained by activating a subset of the reward dopamine neurons did. Here the sugar long shot holds 51% under shock, which that experiment does not support.
 - Nobody has shown a near-miss effect in flies. Here a near-miss is a cue that shares 60% of its Kenyon cells with the win cue.
 - Consolidated memories never fully extinguish in this model. The size of the leftover pull cycle on an unpaid machine depends on a recovery rate I picked.
 
 ## Next: the full brain
 
-[FULL-BRAIN.md](FULL-BRAIN.md) is the plan for running this game on the 139,000-neuron FlyWire brain model with learning added. It has the setup commands, the cell selectors, a plasticity sketch, the traps and the compute budget.
-
-## Run it
-
-One HTML file with no build step. Open `index.html` in a browser.
+[FULL-BRAIN.md](FULL-BRAIN.md) is the plan for running this game on the 138,639-neuron FlyWire brain model with learning added. It has the setup commands, the cell selectors, a plasticity sketch, the traps and the compute budget.
 
 ## Sources
 
-- Bennett, Philippides & Nowotny 2021, [Learning with reinforcement prediction errors in a model of the Drosophila mushroom body](https://www.nature.com/articles/s41467-021-22592-4)
-- Springer & Nawrot 2021, [A mechanistic model for reward prediction and extinction learning in the fruit fly](https://www.eneuro.org/content/8/3/ENEURO.0549-20.2021)
-- Redish 2004, [Addiction as a computational process gone awry](https://www.science.org/doi/10.1126/science.1102384)
-- [Dopaminergic systems create reward seeking despite adverse consequences](https://www.nature.com/articles/s41586-023-06671-8), Nature 2023
-- [Dual roles of Drosophila reward-encoding dopamine neurons](https://pmc.ncbi.nlm.nih.gov/articles/PMC12661156/)
-- [Eon Systems fly-brain](https://github.com/eonsystemspbc/fly-brain)
+- Bennett, Philippides & Nowotny 2021, [Learning with reinforcement prediction errors in a model of the Drosophila mushroom body](https://www.nature.com/articles/s41467-021-22592-4). The prediction-error feedback.
+- Springer & Nawrot 2021, [A mechanistic model for reward prediction and extinction learning in the fruit fly](https://www.eneuro.org/content/8/3/ENEURO.0549-20.2021). The depression-only rule, with PAM on the avoid pathway and PPL1 on the approach pathway.
+- Redish 2004, [Addiction as a computational process gone awry](https://www.science.org/doi/10.1126/science.1102384). The dopamine term no prediction cancels.
+- Handler et al. 2019, [Distinct dopamine receptor pathways underlie the temporal sensitivity of associative learning](https://doi.org/10.1016/j.cell.2019.05.040). Depression and potentiation at the same synapses, set by timing.
+- Jovanoski et al. 2023, [Dopaminergic systems create reward seeking despite adverse consequences](https://www.nature.com/articles/s41586-023-06671-8)
+- Lozada-Perdomo et al. 2025, [Dual roles of Drosophila reward-encoding dopamine neurons in regulating innate and learned behaviors](https://pmc.ncbi.nlm.nih.gov/articles/PMC12661156/)
+- Schlegel et al. 2024, [Whole-brain annotation and multi-connectome cell typing of Drosophila](https://www.nature.com/articles/s41586-024-07686-5). The Kenyon cell counts, from the [annotation table](https://github.com/flyconnectome/flywire_annotations).
+- [Eon Systems fly-brain](https://github.com/eonsystemspbc/fly-brain). The neuron count is the row count of `data/2025_Completeness_783.csv`.
