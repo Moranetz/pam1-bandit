@@ -18,25 +18,25 @@ The three levers:
 
 ## What the sweep found
 
-Each schedule trains 8 fresh flies for 300 pulls. The fly then chooses between the gamble and the food cup for 120 trials. A shock of 0.4 is added to every gamble pull for 120 more. After 60 more paid pulls without shock, the machine stops paying for 300 trials, and the score is how often the fly still pulls in the final 200.
+Each schedule trains 32 fresh flies for 300 pulls. The fly then chooses between the gamble and the food cup for 120 trials. A shock of 0.4 is added to every gamble pull for 120 more. After 60 more paid pulls without shock, the machine stops paying for 300 trials, and the score is how often the fly still pulls in the final 200.
 
 | Schedule | Picks it over food | With shock 0.4 | Plays a dead machine | Consolidated memory |
 |---|---|---|---|---|
-| Sugar, win 100%, pays 0.5 | 62% | 34% | 23% | 0.01 |
-| Sugar, win 50%, pays 1.0 | 53% | 44% | 68% | 0.76 |
-| Sugar, win 25%, pays 2.0 | 60% | 51% | 83% | 0.94 |
-| Sugar, win 50%, pays 1.0, 40% of losses are near-misses | 56% | 45% | 74% | 0.70 |
-| Sugar, win 50%, pays 1.0, 3 s late | 34% | 21% | 24% | 0.00 |
-| Opto, fires 100%, strength 0.5 | 46% | 38% | 70% | 0.76 |
-| Opto, fires 50%, strength 1.0 | 54% | 51% | 86% | 0.94 |
+| Sugar, win 100%, pays 0.5 | 63% | 36% | 23% | 0.01 |
+| Sugar, win 50%, pays 1.0 | 53% | 45% | 69% | 0.76 |
+| Sugar, win 25%, pays 2.0 | 60% | 53% | 84% | 0.94 |
+| Sugar, win 50%, pays 1.0, 40% of losses are near-misses | 56% | 47% | 73% | 0.70 |
+| Sugar, win 50%, pays 1.0, 3 s late | 34% | 22% | 23% | 0.00 |
+| Opto, fires 100%, strength 0.5 | 47% | 37% | 69% | 0.76 |
+| Opto, fires 50%, strength 1.0 | 56% | 51% | 84% | 0.94 |
 | Opto, fires 25%, strength 2.0 | 58% | 53% | 87% | 0.96 |
-| Opto, fires 100%, strength 1.0 | 61% | 52% | 89% | 0.98 |
+| Opto, fires 100%, strength 1.0 | 62% | 54% | 89% | 0.98 |
 
 Every sugar row pays 0.5 per pull on average, so those rows differ only in risk.
 
-The sure thing stops surprising the fly within a few dozen pulls. Almost nothing consolidates, and under shock the fly picks it on 34% of pulls. The long shot pays the same on average and holds 51% under shock, with 83% play on a dead machine.
+The sure thing stops surprising the fly within a few dozen pulls. Almost nothing consolidates, and under shock the fly picks it on 36% of pulls. The long shot pays the same on average and holds 53% under shock, with 84% play on a dead machine.
 
-Each opto row holds up better under shock and on a dead machine than the sugar row with the same odds and size. Opto at strength 1.0 on every pull still gets pulled on 89% of unpaid trials. The sugar long shot comes within two points of the best opto row under shock.
+Each opto row gets more pulls on a dead machine than the sugar row with the same odds and size, and more of it consolidates. Under shock it isn't that clean. Repeated with 480 flies per row, opto beat sugar at the coin-flip odds (49% against 45%), tied when every pull paid (both 35%), and lost at the long odds (52% against 54%). An earlier version said opto won all three. That came from using only 8 flies. Opto at strength 1.0 on every pull still gets pulled on 89% of unpaid trials.
 
 The page runs this sweep on load, and every slider feeds the live fly.
 
@@ -71,7 +71,7 @@ GitHub Actions runs both on every push.
 - FlyWire counts 2,597 Kenyon cells in the right hemisphere and 2,580 in the left. This model has 400.
 - Synapses here only weaken, then drift back. Real Kenyon cell output synapses also strengthen when dopamine arrives before the odor (Handler et al. 2019), and Bennett et al. show that a depression-only rule runs out of room once a synapse reaches zero.
 - The opto lever only teaches. In Lozada-Perdomo et al. 2025, flies with the whole PAM cluster switched on left the light and fed less, and still learned to seek the paired odor. This model has the learning and none of the aversion.
-- Jovanoski et al. 2023 found that flies trained with sugar did not seek through shock the way flies trained by activating a subset of the reward dopamine neurons did. Here the sugar long shot holds 51% under shock, which that experiment does not support.
+- Jovanoski et al. 2023 found that flies trained with sugar did not seek through shock the way flies trained by activating a subset of the reward dopamine neurons did. Here the sugar long shot holds 53% under shock, which that experiment does not support.
 - Nobody has shown a near-miss effect in flies. Here a near-miss is a cue that shares 60% of its Kenyon cells with the win cue.
 - Consolidated memories never fully extinguish in this model. The size of the leftover pull cycle on an unpaid machine depends on a recovery rate I picked.
 

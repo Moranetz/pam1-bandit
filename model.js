@@ -111,7 +111,7 @@
     { kind: 'opto', name: 'Opto long shot', sub: 'fires 25% · strength 2.0', arm: 1, c: { op: 0.25, om: 2 } },
     { kind: 'opto', name: 'Opto, every pull, strong', sub: 'fires 100% · strength 1.0', arm: 1, c: { op: 1, om: 1 } },
   ];
-  const SEEDS = 8, TRAIN = 300, CHOICE = 120, EXT_LEN = 300;
+  const SEEDS = 32, TRAIN = 300, CHOICE = 120, EXT_LEN = 300;
 
   function runConfig(cfgDef, seed, food) {
     const fly = newFly(seed);
