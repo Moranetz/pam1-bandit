@@ -15,7 +15,7 @@
     --edge: #3B2831;
     --ink: #F4E6D8;
     --ink-dim: #B39C94;
-    --ink-faint: #7A6660;
+    --ink-faint: #A08C85;
     --sugar: #F2A81C;
     --sugar-deep: #8A5A08;
     --dopa: #3BE0A4;
@@ -212,7 +212,7 @@
   <header>
     <div class="plate">
       <h1>PAM-1 Bandit</h1>
-      <p>A model of the fruit fly's <em>mushroom body</em>, the brain region where it learns what pays, playing a three-lever machine. Every pull fires dopamine neurons, and the dopamine rewrites the synapses you see on the right.</p>
+      <p>A model of the fruit fly's <em>mushroom body</em>, the brain region where it learns what pays, playing a three-lever machine. Every pull fires dopamine neurons, and the dopamine rewrites the synapses shown on this page.</p>
     </div>
     <div class="stats" aria-live="polite">
       <div class="stat"><span class="label">Trial</span><b id="st-trial">0</b></div>
@@ -466,7 +466,7 @@
     ctx.setLineDash([2, 4]);
     [THETA, -THETA].forEach(t => { const y = mid - t / max * (mid - 8); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); });
     ctx.setLineDash([]);
-    ctx.fillStyle = '#7A6660'; ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#A08C85'; ctx.font = '10px "IBM Plex Mono", monospace';
     ctx.fillText('consolidation threshold', 6, mid - THETA / max * (mid - 8) - 4);
     const off = 200 - hist.length;
     hist.forEach((d, i) => {
@@ -483,7 +483,7 @@
     [-2, -1, 0, 1, 2].forEach(v => {
       ctx.strokeStyle = v === 0 ? '#4A3440' : '#2A1D23';
       ctx.beginPath(); ctx.moveTo(24, y(v) + 0.5); ctx.lineTo(w, y(v) + 0.5); ctx.stroke();
-      ctx.fillStyle = '#7A6660'; ctx.fillText((v > 0 ? '+' : '') + v, 2, y(v) + 3);
+      ctx.fillStyle = '#A08C85'; ctx.fillText((v > 0 ? '+' : '') + v, 2, y(v) + 3);
     });
     const cols = ['#F2A81C', '#3BE0A4', '#F4E6D8'], bw = (w - 24) / 199, off = 200 - hist.length;
     for (let a = 0; a < 3; a++) {
