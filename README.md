@@ -1,6 +1,12 @@
 # PAM-1 Bandit
 
-A model of a fruit fly's learning circuit playing a three-lever slot machine.
+The habit that's hardest to drop can come from the reward you could count on least.
+
+Here a simulated fruit fly plays a slot machine until the machine stops paying. Some flies had learned on a small win every time. Others had learned on a win four times bigger that came once in four pulls. Both paid the same on average. Afterwards the first group kept pulling 23% of the time and the second 84%.
+
+In the model, dopamine fires on surprise. A sure thing stops being surprising within a few dozen pulls, so very little of it sticks. The long shot never becomes predictable, and the lesson keeps being written.
+
+I set the connections by hand, and none come from a real fly's wiring. So this shows what a learning rule like this can do. It doesn't show what your users, or any fly, will do.
 
 Play it: https://moranetz.github.io/pam1-bandit/
 
