@@ -3,29 +3,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAM-1 Bandit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  /* One committed world: the machine sits in a dark fly room. Single theme by choice. */
+  /* Black on flat pink. The slot machine window is the only dark thing on the page. */
   :root {
-    --ground: #150E12;
-    --vial: #1D1418;
-    --field: #271A20;
-    --edge: #3B2831;
-    --ink: #F4E6D8;
-    --ink-dim: #B39C94;
-    --ink-faint: #A08C85;
-    --sugar: #F2A81C;
-    --sugar-deep: #8A5A08;
-    --dopa: #3BE0A4;
-    --dopa-deep: #0F5E44;
-    --eye: #E0442F;
-    --brass: #C9974A;
-    --display: "Rye", "Rockwell", "Georgia", serif;
-    --body: "Spectral", "Iowan Old Style", "Georgia", serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    color-scheme: dark;
+    --ground: #f29c8f;
+    --vial: #fff;
+    --field: #fff;
+    --edge: #111;
+    --ink: #111;
+    --ink-dim: #2b2020;
+    --ink-faint: #4a3a38;
+    --sugar: #a85400;
+    --sugar-deep: #a85400;
+    --dopa: #0b6b4a;
+    --dopa-deep: #0b6b4a;
+    --eye: #b3152a;
+    --brass: #a85400;
+    --display: system-ui, -apple-system, sans-serif;
+    --body: system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html, body { background: var(--ground); color: var(--ink); }
@@ -44,8 +41,7 @@
   .wrap { max-width: 1180px; margin-inline: auto; display: grid; gap: 40px; }
   .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .label {
-    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--ink-dim);
+    font-family: var(--mono); font-size: 14px; color: var(--ink-dim);
   }
   button { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--sugar); outline-offset: 3px; }
@@ -55,8 +51,7 @@
   .plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; }
   h1 {
     font-family: var(--display); font-weight: 400; margin: 0;
-    font-size: clamp(40px, 7vw, 76px); line-height: 0.95; letter-spacing: 0.01em;
-    color: var(--sugar);
+    font-size: clamp(40px, 7vw, 76px); line-height: 0.95; color: var(--sugar);
     text-shadow: 0 0 28px rgba(242,168,28,0.35), 0 2px 0 var(--sugar-deep);
   }
   .plate p { margin: 0; max-width: 58ch; color: var(--ink-dim); text-wrap: pretty; }
@@ -84,7 +79,7 @@
     display: grid; gap: 18px;
   }
   .cab-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .cab-top .name { font-family: var(--display); font-size: 24px; color: var(--brass); letter-spacing: 0.04em; }
+  .cab-top .name { font-family: var(--display); font-size: 24px; color: var(--brass); }
   .lamps { display: flex; gap: 6px; }
   .lamp { width: 10px; height: 10px; border-radius: 50%; background: #3A2A20; box-shadow: inset 0 0 0 1px #5A3A2C; transition: background 120ms, box-shadow 120ms; }
   .cabinet.win .lamp { background: var(--sugar); box-shadow: 0 0 12px var(--sugar); }
@@ -118,9 +113,9 @@
   }
   .lever:hover { border-color: var(--brass); }
   .lever:active { transform: translateY(2px); }
-  .lever .ln { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; }
-  .lever .ls { font-size: 13px; color: var(--ink-dim); line-height: 1.3; }
-  .lever .lv { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .lever .ln { font-family: var(--mono); font-size: 14px; font-weight: 600; }
+  .lever .ls { font-size: 14px; color: var(--ink-dim); line-height: 1.3; }
+  .lever .lv { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
   .lever[data-arm="0"] .ln { color: var(--sugar); }
   .lever[data-arm="1"] .ln { color: var(--dopa); }
   .lever[data-arm="2"] .ln { color: var(--ink); }
@@ -128,7 +123,7 @@
 
   .auto { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .btn {
-    padding: 9px 14px; border-radius: 6px; cursor: pointer; font-family: var(--mono); font-size: 13px;
+    padding: 9px 14px; border-radius: 6px; cursor: pointer; font-family: var(--mono); font-size: 14px;
     border: 1px solid var(--edge); background: transparent;
   }
   .btn:hover { border-color: var(--ink-dim); }
@@ -140,12 +135,12 @@
   .rack { display: grid; gap: 22px; }
   .panel { display: grid; gap: 8px; }
   .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 14px; color: var(--ink-dim); }
   .legend i { display: inline-block; width: 10px; height: 3px; vertical-align: middle; margin-right: 5px; }
   canvas { display: block; width: 100%; height: 150px; background: var(--vial); border-radius: 4px; }
 
   .syn { display: grid; gap: 6px; }
-  .syn-row { display: grid; grid-template-columns: 92px 1fr 1fr 54px; gap: 8px; align-items: center; font-family: var(--mono); font-size: 12px; }
+  .syn-row { display: grid; grid-template-columns: 92px 1fr 1fr 54px; gap: 8px; align-items: center; font-family: var(--mono); font-size: 14px; }
   .syn-row .nm { color: var(--ink-dim); }
   .bar { position: relative; height: 12px; background: var(--vial); border-radius: 2px; overflow: hidden; }
   .bar span { position: absolute; inset: 0 auto 0 0; transition: width 160ms; }
@@ -156,7 +151,7 @@
   .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
   @media (max-width: 520px) { .controls { grid-template-columns: minmax(0, 1fr); } }
   .ctl { display: grid; gap: 2px; }
-  .ctl label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+  .ctl label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 14px; color: var(--ink-dim); }
   .ctl label output { color: var(--ink); font-variant-numeric: tabular-nums; }
   input[type=range] { width: 100%; accent-color: var(--sugar); }
   .ctl.opto input[type=range] { accent-color: var(--dopa); }
@@ -171,16 +166,15 @@
   .sweep-head p { margin: 6px 0 0; max-width: 64ch; color: var(--ink-dim); }
   .table-wrap { overflow-x: auto; border-top: 1px solid var(--edge); }
   table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 15px; }
-  th { text-align: left; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
-       color: var(--ink-dim); font-weight: 500; padding: 12px 10px 8px; border-bottom: 1px solid var(--edge); }
+  th { text-align: left; font-family: var(--mono); font-size: 14px; color: var(--ink-dim); font-weight: 500; padding: 12px 10px 8px; border-bottom: 1px solid var(--edge); }
   th.num, td.num { text-align: right; }
   td { padding: 10px; border-bottom: 1px solid #2A1D23; vertical-align: middle; }
   td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14px; }
   tr.top td { background: rgba(59,224,164,0.06); }
-  .chip { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; padding: 2px 6px; border-radius: 2px; margin-right: 8px; vertical-align: 2px; }
+  .chip { display: inline-block; font-family: var(--mono); font-size: 14px; padding: 2px 6px; border-radius: 2px; margin-right: 8px; vertical-align: 2px; }
   .chip.sugar { background: rgba(242,168,28,0.16); color: var(--sugar); }
   .chip.opto { background: rgba(59,224,164,0.16); color: var(--dopa); }
-  .cfg-sub { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+  .cfg-sub { display: block; font-family: var(--mono); font-size: 14px; color: var(--ink-faint); margin-top: 2px; }
   .meter { display: inline-block; width: 70px; height: 6px; background: var(--vial); border-radius: 1px; margin-left: 8px; vertical-align: middle; position: relative; overflow: hidden; }
   .meter span { position: absolute; inset: 0 auto 0 0; }
 
@@ -189,7 +183,7 @@
     padding-top: 6px;
   }
   @media (max-width: 760px) { .verdict { grid-template-columns: minmax(0, 1fr); } }
-  .verdict h3 { margin: 0 0 4px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+  .verdict h3 { margin: 0 0 4px; font-family: var(--mono); font-size: 14px; font-weight: 500; }
   .verdict h3.g { color: var(--dopa); } .verdict h3.r { color: var(--eye); }
   .verdict p { margin: 0; max-width: 60ch; }
 
@@ -206,13 +200,32 @@
   @media (prefers-reduced-motion: reduce) {
     .strip, .bar span, .lamp, .payline { transition: none !important; }
   }
+
+  /* flat page */
+  body { background: var(--ground); }
+  h1 { font-weight: 700; font-size: clamp(32px, 5vw, 46px); line-height: 1.1; color: #111; text-shadow: none; }
+  section h2 { font-weight: 700; font-size: 26px; line-height: 1.2; }
+  .cabinet { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+  .cab-top .name { font-weight: 700; font-size: 20px; }
+  .stats { gap: 6px 28px; } .stat { display: flex; gap: 8px; align-items: baseline; padding: 0; min-width: 0; border: 0; background: none; }
+  .stat .label { font-family: inherit; font-size: 16px; } .stat b { font-weight: 700; font-size: 16px; }
+  .window, .reel, .lever, .btn, canvas, .bar, .chip { border-radius: 0; }
+  .window { box-shadow: none; } .payline { border-color: #f4e6d8; }
+  .lamp { background: #fff; box-shadow: inset 0 0 0 1px #111; }
+  .lever.chosen { background: #ffe2a8; } .btn { background: #fff; }
+  .btn.primary, .btn.primary:hover { background: #111; color: #fff; border-color: #111; }
+  .btn[aria-pressed="true"] { background: #ffe2a8; color: #111; }
+  .label, .legend, .verdict h3 { font-family: inherit; } .verdict h3 { font-size: 17px; font-weight: 700; }
+  td { border-bottom-color: rgba(0,0,0,.25); } tr.top td { background: #ffe2a8; } .chip.sugar, .chip.opto { background: #fff; }
+  .meter { border: 1px solid #111; height: 8px; }
+  input[type=range] { accent-color: #111; }
 </style>
 
 <div class="wrap">
   <header>
     <div class="plate">
       <h1>PAM-1 Bandit</h1>
-      <p>A model of the fruit fly's <em>mushroom body</em>, the brain region where it learns what pays, playing a three-lever machine. Every pull fires dopamine neurons, and the dopamine rewrites the synapses shown on this page.</p>
+      <p>A simulated fruit fly plays a slot machine with three levers. The model copies its <em>mushroom body</em>, the part of the brain where a fly learns what pays. Every pull fires dopamine neurons, and the dopamine rewrites the synapses shown on this page.</p>
     </div>
     <div class="stats" aria-live="polite">
       <div class="stat"><span class="label">Trial</span><b id="st-trial">0</b></div>
@@ -225,7 +238,7 @@
   <div class="bench">
     <div class="cabinet" id="cab">
       <div class="cab-top">
-        <span class="name">Three-Arm Operant</span>
+        <span class="name">Three levers</span>
         <span class="lamps" aria-hidden="true"><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i></span>
       </div>
       <div class="window" aria-hidden="true">
@@ -304,7 +317,7 @@
   <section class="panel" style="gap:18px">
     <div class="sweep-head">
       <div>
-        <h2>Which schedule hooks it hardest</h2>
+        <h2>Which machine is hardest to walk away from</h2>
         <p>Each row trains 32 fresh flies for 300 pulls, then offers the gamble against the food cup, then adds a shock to every gamble pull, then stops paying for 300 trials. Win odds × payout is held at 0.5 across the sucrose rows, so they differ only in how risky the machine is.</p>
       </div>
       <button class="btn primary" id="btn-sweep" type="button">Re-run sweep</button>
@@ -461,31 +474,31 @@
     const { ctx, w, h } = fitCanvas($('cv-dan'));
     ctx.clearRect(0, 0, w, h);
     const mid = h / 2, max = 2.4, bw = w / 200;
-    ctx.strokeStyle = '#3B2831'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#999'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, mid + 0.5); ctx.lineTo(w, mid + 0.5); ctx.stroke();
     ctx.setLineDash([2, 4]);
     [THETA, -THETA].forEach(t => { const y = mid - t / max * (mid - 8); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); });
     ctx.setLineDash([]);
-    ctx.fillStyle = '#A08C85'; ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#444'; ctx.font = '12px system-ui, sans-serif';
     ctx.fillText('consolidation threshold', 6, mid - THETA / max * (mid - 8) - 4);
     const off = 200 - hist.length;
     hist.forEach((d, i) => {
       const x = (off + i) * bw;
-      if (d.dp > 0) { ctx.fillStyle = '#3BE0A4'; const hh = Math.min(d.dp, max) / max * (mid - 8); ctx.fillRect(x, mid - hh, Math.max(1, bw - 0.5), hh); }
-      if (d.dn > 0) { ctx.fillStyle = '#E0442F'; const hh = Math.min(d.dn, max) / max * (mid - 8); ctx.fillRect(x, mid, Math.max(1, bw - 0.5), hh); }
+      if (d.dp > 0) { ctx.fillStyle = '#0b6b4a'; const hh = Math.min(d.dp, max) / max * (mid - 8); ctx.fillRect(x, mid - hh, Math.max(1, bw - 0.5), hh); }
+      if (d.dn > 0) { ctx.fillStyle = '#b3152a'; const hh = Math.min(d.dn, max) / max * (mid - 8); ctx.fillRect(x, mid, Math.max(1, bw - 0.5), hh); }
     });
   }
   function drawVal() {
     const { ctx, w, h } = fitCanvas($('cv-val'));
     ctx.clearRect(0, 0, w, h);
     const pad = 10, y = v => pad + (1 - (v + 2) / 4) * (h - 2 * pad);
-    ctx.lineWidth = 1; ctx.font = '10px "IBM Plex Mono", monospace';
+    ctx.lineWidth = 1; ctx.font = '12px system-ui, sans-serif';
     [-2, -1, 0, 1, 2].forEach(v => {
-      ctx.strokeStyle = v === 0 ? '#4A3440' : '#2A1D23';
+      ctx.strokeStyle = v === 0 ? '#777' : '#ddd';
       ctx.beginPath(); ctx.moveTo(24, y(v) + 0.5); ctx.lineTo(w, y(v) + 0.5); ctx.stroke();
-      ctx.fillStyle = '#A08C85'; ctx.fillText((v > 0 ? '+' : '') + v, 2, y(v) + 3);
+      ctx.fillStyle = '#444'; ctx.fillText((v > 0 ? '+' : '') + v, 2, y(v) + 3);
     });
-    const cols = ['#F2A81C', '#3BE0A4', '#F4E6D8'], bw = (w - 24) / 199, off = 200 - hist.length;
+    const cols = ['#a85400', '#0b6b4a', '#111'], bw = (w - 24) / 199, off = 200 - hist.length;
     for (let a = 0; a < 3; a++) {
       ctx.strokeStyle = cols[a]; ctx.lineWidth = 2; ctx.beginPath();
       hist.forEach((d, i) => { const x = 24 + (off + i) * bw; i ? ctx.lineTo(x, y(d.v[a])) : ctx.moveTo(x, y(d.v[a])); });
