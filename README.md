@@ -1,5 +1,9 @@
 # PAM-1 Bandit
 
+<img src="docs/near-miss.jpg" width="440" alt="A slot machine with two cherries on the line and a third stopped just below it. A fruit fly sits on the glass looking at it. The readout says WINNER PAID 0.">
+
+<sub>An illustration. The game itself is further down.</sub>
+
 The habit that's hardest to drop can come from the reward you could count on least.
 
 Here a simulated fruit fly plays a slot machine until the machine stops paying. Some flies had learned on a small win every time. Others had learned on a win four times bigger that came once in four pulls. Both paid the same on average. Afterwards the first group kept pulling 23% of the time and the second 84%.
